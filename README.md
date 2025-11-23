@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+```markdown
+# Project App — Modern Next.js Dashboard Template
+
+A sleek, minimalist, and fully dark-mode-aware dashboard starter built with **Next.js 14 (App Router)**, **Tailwind CSS**, **Zustand**, and **TypeScript**.
+
+Designed for developers who want a beautiful, production-ready foundation with zero configuration headaches.
+
+## Features
+
+- **Next.js 14** with App Router & Server Components
+- **Tailwind CSS** + custom glassmorphism design system
+- **Zustand** with `persist` middleware for seamless, flash-free dark mode
+- **No `dark:` classes** — theme fully controlled via Zustand (`isDark`)
+- **Zero FOUC** (Flash of Unstyled Content) — inline script pre-applies theme on load
+- **Beautiful UI components**:
+  - `Card`, `Button`, `Input`, `Header`, `ThemeToggle`
+  - Glassmorphic cards with adaptive shadows & borders
+  - Gradient avatars & premium hover effects
+- **Responsive** — mobile, tablet, desktop ready
+- **TypeScript** — full type safety
+- **React Hook Form + Zod** validation (Contact page)
+- **Mock API** via `useDashboardData` hook
+
+## Tech Stack
+
+| Technology      | Purpose                      |
+| --------------- | ---------------------------- |
+| Next.js 14      | Framework & App Router       |
+| React 18        | UI Library                   |
+| TypeScript      | Type Safety                  |
+| Tailwind CSS    | Styling                      |
+| Zustand         | Lightweight state management |
+| Zod             | Form validation              |
+| react-hook-form | Performant forms             |
+| Lucide Icons    | Optional (easy to add)       |
+
+## Project Structure
+```
+
+app/
+├── layout.tsx → Root layout + ThemeProvider + FOUC fix
+├── page.tsx → Home (Hero)
+├── dashboard/page.tsx → Dashboard with team cards
+├── contact/page.tsx → Contact form with success state
+components/
+├── ui/
+│ ├── Card.tsx
+│ ├── Button.tsx
+│ ├── Input.tsx
+│ └── ThemeToggle.tsx
+├── Header.tsx
+└── ThemeToggle.tsx
+store/
+└── store.ts → Zustand theme store with persistence
+
+````
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/yourusername/project-app.git
+cd project-app
+npm install
+# or
+yarn
+# or
+pnpm install
+````
+
+### 2. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Theme System (How It Works)
 
-To learn more about Next.js, take a look at the following resources:
+- Theme state lives in `store/store.ts` using **Zustand + persist**
+- `isDark: boolean` is the single source of truth
+- `ThemeProvider` syncs `isDark` → `document.documentElement.classList`
+- An **inline `<script>` in `layout.tsx`** reads `localStorage` on page load → prevents FOUC
+- All components use `useThemeStore()` → no reliance on Tailwind’s `dark:` variant
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Result: Instant, flicker-free theme switching with full persistence.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Customization
 
-## Deploy on Vercel
+Want to change colors, fonts, or add new components?
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Edit `store/store.ts` → default theme
+- Update `Card.tsx`, `Button.tsx`, etc. → all use `isDark`
+- Add new pages under `app/`
+- Replace mock data in `hooks/useDashboardData.ts`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Deploy instantly with Vercel (recommended):
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/project-app)
+
+Also works great on Netlify, Cloudflare Pages, etc.
+
+## Contributing
+
+Pull requests are welcome! Feel free to:
+
+- Add new components
+- Improve accessibility
+- Add animations (Framer Motion ready)
+- Integrate real backend (Supabase, Firebase, etc.)
+
+## License
+
+MIT © Your Name
+
+---
+
+**Project App** — Because beautiful dashboards shouldn't be hard.
