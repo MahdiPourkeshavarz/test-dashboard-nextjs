@@ -105,9 +105,13 @@ Want to change colors, fonts, or add new components?
 
 ## Deploy
 
+## Github Repo
+
+link : https://github.com/MahdiPourkeshavarz/test-dashboard-nextjs
+
 Deploy instantly with Vercel (recommended):
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/project-app)
+Website Url: https://test-dashboard-nextjs-murex.vercel.app/
 
 Also works great on Netlify, Cloudflare Pages, etc.
 
@@ -122,8 +126,8 @@ Pull requests are welcome! Feel free to:
 
 ## License
 
-MIT © Your Name
+MIT © Mahdi Pourkeshavarz
 
 ---
 
-**Project App** — Because beautiful dashboards shouldn't be hard.
+**Sample Dashboard** — Because beautiful dashboards shouldn't be hard.
